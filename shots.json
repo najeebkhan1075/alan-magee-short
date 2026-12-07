@@ -1,0 +1,13 @@
+{
+ "duration_s": 57.528,
+ "flash": [126, 130],
+ "fps": 30,
+ "note": "1 hook Alan falling to glass station roof golden, 2 B-17 formation over Saint-Nazaire coast day, 3 ball turret close, 4 flak torn parachute, 5 wing torn bomber spins Alan thrown clear, 6 sky fall clouds, 7 station below arriving through roof, 8 glass shattered alive on station floor rescuers, 9 deep snow vs ice analogy greenhouse, 10 breaking panes replay golden, 11 hospital POW freed golden, 12 pilot airline, 13 memorial at station golden",
+ "shots": [
+  {"id": 1, "a": 0, "b": 126}, {"id": 2, "a": 126, "b": 295}, {"id": 3, "a": 295, "b": 405},
+  {"id": 4, "a": 405, "b": 527}, {"id": 5, "a": 527, "b": 667}, {"id": 6, "a": 667, "b": 769},
+  {"id": 7, "a": 769, "b": 930}, {"id": 8, "a": 930, "b": 1031}, {"id": 9, "a": 1031, "b": 1230},
+  {"id": 10, "a": 1230, "b": 1369}, {"id": 11, "a": 1369, "b": 1493}, {"id": 12, "a": 1493, "b": 1596},
+  {"id": 13, "a": 1596, "b": 1726}
+ ]
+}

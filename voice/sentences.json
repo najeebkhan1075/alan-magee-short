@@ -1,0 +1,112 @@
+{
+ "full_duration": 57.527917,
+ "sentence_sum_raw": 61.466581,
+ "scale": 0.93592186297136,
+ "sentences": [
+  {
+   "sentence": "Alan Magee fell twenty-two thousand feet without a parachute, and lived to eighty-four.",
+   "start": 0.0,
+   "end": 4.203,
+   "duration": 4.203,
+   "words": 13
+  },
+  {
+   "sentence": "On the third of January, nineteen forty-three, he was the ball-turret gunner in a B-17 over Saint-Nazaire, France.",
+   "start": 4.203,
+   "end": 9.848,
+   "duration": 5.645,
+   "words": 18
+  },
+  {
+   "sentence": "It was his seventh mission, aboard a bomber nicknamed Snap, Crackle, Pop.",
+   "start": 9.848,
+   "end": 13.497,
+   "duration": 3.648,
+   "words": 12
+  },
+  {
+   "sentence": "Anti-aircraft fire wrecked his turret, and he found his parachute torn and useless.",
+   "start": 13.497,
+   "end": 17.561,
+   "duration": 4.064,
+   "words": 13
+  },
+  {
+   "sentence": "Then another hit tore away part of the wing, the bomber spun, and Magee blacked out and was thrown clear.",
+   "start": 17.561,
+   "end": 22.236,
+   "duration": 4.675,
+   "words": 20
+  },
+  {
+   "sentence": "He fell more than four miles, reaching about a hundred and twenty miles an hour.",
+   "start": 22.236,
+   "end": 25.635,
+   "duration": 3.399,
+   "words": 15
+  },
+  {
+   "sentence": "Luckily, a railway station was directly below him.",
+   "start": 25.635,
+   "end": 28.59,
+   "duration": 2.955,
+   "words": 8
+  },
+  {
+   "sentence": "Unluckily, he was arriving through its glass roof.",
+   "start": 28.59,
+   "end": 31.018,
+   "duration": 2.428,
+   "words": 8
+  },
+  {
+   "sentence": "The glass shattered, and rescuers found him alive on the station floor.",
+   "start": 31.018,
+   "end": 34.361,
+   "duration": 3.343,
+   "words": 12
+  },
+  {
+   "sentence": "It is like dropping into deep snow instead of onto ice.",
+   "start": 34.361,
+   "end": 37.594,
+   "duration": 3.233,
+   "words": 11
+  },
+  {
+   "sentence": "The surface gives way, stretching the stop instead of ending it all at once.",
+   "start": 37.594,
+   "end": 40.993,
+   "duration": 3.399,
+   "words": 14
+  },
+  {
+   "sentence": "The breaking roof did the same, spending his fall over breaking panes rather than one hard landing.",
+   "start": 40.993,
+   "end": 45.64,
+   "duration": 4.647,
+   "words": 17
+  },
+  {
+   "sentence": "He was treated, held as a prisoner of war, and freed in May nineteen forty-five.",
+   "start": 45.64,
+   "end": 49.76,
+   "duration": 4.12,
+   "words": 15
+  },
+  {
+   "sentence": "After the war, he earned a pilot's licence and worked in the airline industry.",
+   "start": 49.76,
+   "end": 53.186,
+   "duration": 3.427,
+   "words": 14
+  },
+  {
+   "sentence": "The man who fell four miles without a parachute had been given sixty more years to fly properly.",
+   "start": 53.186,
+   "end": 57.528,
+   "duration": 4.342,
+   "words": 18
+  }
+ ]
+}
