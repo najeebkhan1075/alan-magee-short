@@ -1,0 +1,87 @@
+name: Repair Alan Magee (frames 1638-1725 only)
+on:
+  workflow_dispatch:
+jobs:
+  repair:
+    name: repair 1638-1725 + stitch
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install dependencies
+        working-directory: remotion
+        run: npm ci
+      - name: Install Chrome Headless Shell
+        working-directory: remotion
+        run: |
+          npx remotion browser ensure
+          BIN=$(find ~/.cache/remotion -name chrome-headless-shell -type f 2>/dev/null | head -1 || true)
+          if [ -n "$BIN" ]; then echo "CHROME_BIN=$BIN" >> "$GITHUB_ENV"; echo "chrome: $BIN"; fi
+      - name: Render ONLY missing frames 1638-1725 (env mode)
+        working-directory: remotion
+        env:
+          CHUNK_START: "1638"
+          CHUNK_END: "1725"
+          SCALE: "1.3333"
+        run: node scripts/render-frames.mjs
+      - name: Upload repair frames backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-18-repair
+          path: remotion/out/frames/
+          retention-days: 7
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Encode range-18.mp4 (88 frames)
+        working-directory: remotion
+        run: |
+          ls out/frames/ | wc -l
+          ffmpeg -y -v error -framerate 30 -start_number 1638 -i out/frames/%05d.jpeg -frames:v 88 -c:v libx264 -crf 16 -pix_fmt yuv420p range-18.mp4
+          GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height -of default=noprint_wrappers=1 range-18.mp4)
+          echo "$GOT"
+          echo "$GOT" | grep -q "nb_read_frames=88"
+          echo "$GOT" | grep -q "width=1440"
+          echo "$GOT" | grep -q "height=2560"
+      - name: Download finished range-00..17 from run 47941509551 (no re-render)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: range-*
+          merge-multiple: true
+          path: ranges
+          run-id: 47941509551
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Stitch all ranges + mux audio + QA
+        run: |
+          cp remotion/range-18.mp4 ranges/range-18.mp4
+          ls -la ranges/
+          test "$(ls ranges/range-*.mp4 | wc -l)" = "19"
+          ls "$PWD"/ranges/range-*.mp4 | sort | awk '{print "file '\''" $0 "'\''"}' > /tmp/concat.txt
+          cat /tmp/concat.txt
+          ffmpeg -y -v error -f concat -safe 0 -i /tmp/concat.txt -c copy silent.mp4
+          test -f audio/mix.wav
+          ffmpeg -y -v error -i silent.mp4 -i audio/mix.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k alan-magee-video.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames,width,height,r_frame_rate -show_entries format=duration,size -of default=nw=1 alan-magee-video.mp4 | tee /tmp/probe.txt
+          grep -q "nb_read_frames=1726" /tmp/probe.txt
+          grep -q "width=1440" /tmp/probe.txt
+          grep -q "height=2560" /tmp/probe.txt
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 alan-magee-video.mp4 | grep -q aac
+          ffmpeg -v info -i alan-magee-video.mp4 -vf blackdetect=d=0.5:pix_th=0.10 -an -f null - 2>&1 | grep -i black || echo "no black segments"
+          python3 -m pip install -q numpy pillow
+          python3 remotion/scripts/short_qa.py alan-magee-video.mp4 out/alan-magee/qa shots.json || echo "short_qa.py reported issues (see log)"
+      - name: Upload range-18
+        uses: actions/upload-artifact@v4
+        with:
+          name: range-18
+          path: remotion/range-18.mp4
+          retention-days: 7
+      - name: Upload final mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: alan-magee-final
+          path: alan-magee-video.mp4
+          retention-days: 7
